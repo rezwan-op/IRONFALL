@@ -1,0 +1,22 @@
+{
+  "name": "ironfall-battleground",
+  "version": "1.0.0",
+  "description": "15-player web battle royale (Three.js + Node WebSocket)",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node server/index.js",
+    "dev": "node build.mjs && node server/index.js",
+    "test": "node test/sim.test.js && node test/server.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "three": "^0.188.0",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

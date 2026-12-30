@@ -1,0 +1,17 @@
+# Render Blueprint: deploys the game as one free web service.
+services:
+  - type: web
+    name: ironfall-battleground
+    runtime: node
+    plan: free
+    region: singapore        # also: frankfurt, oregon, ohio, virginia (fixed after creation)
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: MAX_ROOMS
+        value: "3"
+      - key: LOBBY_SECONDS
+        value: "45"
